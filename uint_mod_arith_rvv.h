@@ -46,7 +46,7 @@ static inline void barrett_reduce_rvv_helper(vuint64m1_t *ab_lo_vec,
 
     // first round of subtraction
     carry_mask = __riscv_vmsgeu_vx_u64m1_b64(r_vec, modulo, vl);
-    r_vec = __riscv_vsub_vx_u64m1_tum(carry_mask, r_vec, r_vec, modulo, vl);
+    r_vec = __riscv_vsub_vx_u64m1_tumu(carry_mask, r_vec, r_vec, modulo, vl);
 
     // second round of subtraction
     // carry_mask = __riscv_vmsgeu_vx_u64m1_b64(r_vec, modulo, vl);
@@ -101,10 +101,10 @@ static inline void montgomery_core_rvv(vuint64m1_t *vab_lo,
 
     // if t_shifted_lo >= modulo, then t_shifted_lo = t_shifted_lo - modulo - 2 times
     vbool64_t ge_mask = __riscv_vmsgeu_vx_u64m1_b64(t_shifted_lo, modulo, vl);
-    t_shifted_lo= __riscv_vsub_vx_u64m1_tum(ge_mask, t_shifted_lo, t_shifted_lo, modulo, vl); 
+    t_shifted_lo= __riscv_vsub_vx_u64m1_tumu(ge_mask, t_shifted_lo, t_shifted_lo, modulo, vl);
 
     ge_mask = __riscv_vmsgeu_vx_u64m1_b64(t_shifted_lo, modulo, vl);
-    t_shifted_lo = __riscv_vsub_vx_u64m1_tum(ge_mask, t_shifted_lo, t_shifted_lo, modulo, vl);
+    t_shifted_lo = __riscv_vsub_vx_u64m1_tumu(ge_mask, t_shifted_lo, t_shifted_lo, modulo, vl);
 
     *result = t_shifted_lo;
 }
